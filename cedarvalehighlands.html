@@ -640,12 +640,12 @@ body {
       <div class="lever-control">
         <div class="lever-display">
           <div class="lever-amount" id="leverAmount">$500,000</div>
-          <div class="lever-share">YOUR SHARE<strong id="leverShare">13.47%</strong></div>
+          <div class="lever-share">YOUR SHARE<strong id="leverShare">13.26%</strong></div>
         </div>
         <div class="slider-wrap">
-          <input type="range" min="100000" max="3711500" step="10000" value="500000" class="slider" id="capitalSlider">
+          <input type="range" min="100000" max="3769750" step="10000" value="500000" class="slider" id="capitalSlider">
           <div class="slider-ticks">
-            <span style="--f:0">$100K</span><span style="--f:0.1108">$500K</span><span style="--f:0.2492">$1M</span><span style="--f:0.4862">$1.86M</span><span style="--f:1">$3.71M (full)</span>
+            <span style="--f:0">$100K</span><span style="--f:0.109">$500K</span><span style="--f:0.2452">$1M</span><span style="--f:0.4864">$1.88M</span><span style="--f:1">$3.77M (full)</span>
           </div>
         </div>
         <div class="preset-buttons">
@@ -654,8 +654,8 @@ body {
           <button class="preset-btn active" data-val="500000">$500K</button>
           <button class="preset-btn" data-val="750000">$750K</button>
           <button class="preset-btn" data-val="1000000">$1M</button>
-          <button class="preset-btn" data-val="1855750">$1.86M (half)</button>
-          <button class="preset-btn" data-val="3711500">$3.71M (100%)</button>
+          <button class="preset-btn" data-val="1884875">$1.88M (half)</button>
+          <button class="preset-btn" data-val="3769750">$3.77M (100%)</button>
         </div>
       </div>
       <div class="partner-outputs">
@@ -886,9 +886,9 @@ const BASE = {
 
   // Ratios applied to purchase price
   downPct: 0.3,
-  closingReservesPct: 0.01,  // closing costs as a share of price (Financials!C18 / C4)
+  closingReservesPct: 0.015,  // closing costs as a share of price (Financials!C18 / C4)
   loanPct: 0.7,              // = 1 - downPct
-  cashInPct: 0.31,           // = down + closing/reserves
+  cashInPct: 0.315,           // = down + closing/reserves
   additionalCash: 100000,  // owner cash outside the loan (Financials!C19), fixed dollars
   depShieldPerDollar: 133445.45 / 11650000,  // annual dep tax shield per $ of price
 
@@ -901,11 +901,11 @@ const BASE = {
 
   // Waterfall principal paydown ratios (% of cash in per year) at the base price. Reference only since v1.10:
   // derive() computes the layer from the balances, because fixed owner cash makes cash in not purely price-scaled
-  wfPrincRatios: [0.023641671, 0.025275221, 0.027021644, 0.028888738, 0.030884841, 0.022181437, 0.023714091, 0.025352646, 0.027104418, 0.028977231],
+  wfPrincRatios: [0.023276361, 0.024884670, 0.026604107, 0.028442350, 0.030407610, 0.021838691, 0.023347662, 0.024960898, 0.026685602, 0.028529476],
 
   // I/O VARIANT ARRAYS (for side-by-side comparison)
   ioBalRatios: [1.000000000, 1.000000000, 0.987421895, 0.973974689, 0.959598333, 0.949273259, 0.938234762, 0.926433547, 0.913816911, 0.900328514],
-  ioWfPrincRatios: [0.000000000, 0.000000000, 0.027636926, 0.029546533, 0.031588087, 0.022686508, 0.024254060, 0.025929924, 0.027721585, 0.029637042],
+  ioWfPrincRatios: [0.000000000, 0.000000000, 0.027209881, 0.029089982, 0.031099990, 0.022335957, 0.023879288, 0.025529256, 0.027293232, 0.029179092],
   ioDsByYearRatios: [0.067000000, 0.067000000, 0.079196512, 0.079196512, 0.079196512, 0.074304921, 0.074304921, 0.074304921, 0.074304921, 0.074304921],
 
   // FIXED operating data — does NOT scale with price (same building)
