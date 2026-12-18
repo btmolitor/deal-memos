@@ -869,7 +869,7 @@ body {
     <div class="story" style="border-left-color: var(--gold); background: rgba(198,146,20,0.08);">
       <p class="story-headline" style="color: var(--gold);">A note on the structure.</p>
       <div class="story-body">
-        <p>At the analyzer's starting price and on our underwriting, Year 1 misses one of our hurdles by a hair: <strong>Year 1 DSCR of 1.24</strong>, just under our 1.25 target. The going-in cap rate of 6.72% clears our 5.0% floor, and Year 1 cash-on-cash of 4.09% sits inside our 3&ndash;6% band. Move the price slider and all three move with it.</p>
+        <p>At the analyzer's starting price and on our underwriting, Year 1 misses one of our hurdles by a hair: <strong>Year 1 DSCR of 1.24</strong>, just under our 1.25 target. The going-in cap rate of 6.72% clears our 5.0% floor, and Year 1 cash-on-cash of <span id="s09CoC">4.03%</span> sits inside our 3&ndash;6% band. Move the price slider and all three move with it.</p>
         <p>Our numbers already lean conservative. Management is at 5%, insurance at $115,000 against the seller's $95,000, real estate tax at the county's 2027 value, and one-time fees are left out of income. The electrical panels are budgeted at $100,000 of added owner cash. One thing is not yet in the model: a replacement reserve. A $300-per-unit reserve takes $32,400 a year from cash flow; at the starting price that brings Year 1 cash-on-cash to about 3.2% and <strong>DSCR after reserves to about 1.19, below our target</strong>. The lender's own underwriting carries more income than ours, so loan size is not the constraint. Our cushion is.</p>
         <p><em>Read this carefully. We have not yet seen the full easement agreement with the commercial neighbor or a bid for the electrical panels. If moving ahead before those are answered isn't for you, that's a reasonable read. Let us know.</em></p>
       </div>
@@ -1698,6 +1698,8 @@ refiSlider.addEventListener('input', (e) => {
 // ================================================================
 recompute();
 setTimeout(() => recompute(), 300);
+// Section 09 structure note: Year 1 cash-on-cash at the starting price, from the same derive() the snapshot tile reads
+(function () { const el = document.getElementById('s09CoC'); if (el) el.textContent = fmtPct(derive(BASE.basePrice).coc[0], 2); })();
 </script>
 
 </body>
